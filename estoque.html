@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Estoque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estoque.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a href="apresentacao.html" class="btn-ghost">← Voltar à apresentação</a>
+    <div class="brand">
+      <span class="brand-mark">▣</span>
+      <span class="brand-text">SISTEMA&nbsp;DE&nbsp;ESTOQUE</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="intro">
+      <h1>Controle de Estoque</h1>
+      <p>Cadastre cada produto, informe se ele vence e acompanhe tudo em uma lista única e organizada.</p>
+    </section>
+
+    <section class="painel">
+
+      <form id="form-produto" class="card form-card" novalidate>
+        <h2>Novo produto</h2>
+
+        <div class="campo">
+          <label for="nome">Nome do produto</label>
+          <input type="text" id="nome" name="nome" placeholder="Ex.: Arroz 5kg" required>
+        </div>
+
+        <div class="campo">
+          <label for="quantidade">Quantidade</label>
+          <input type="number" id="quantidade" name="quantidade" min="0" step="1" placeholder="Ex.: 24" required>
+        </div>
+
+        <fieldset class="campo campo-radio">
+          <legend>Esse produto vence?</legend>
+          <div class="radio-group">
+            <label class="radio-opcao">
+              <input type="radio" name="vence" value="sim" required>
+              <span>Sim</span>
+            </label>
+            <label class="radio-opcao">
+              <input type="radio" name="vence" value="nao" required>
+              <span>Não</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="campo campo-validade" id="campo-validade" hidden>
+          <label for="validade">Data de validade</label>
+          <input type="date" id="validade" name="validade">
+        </div>
+
+        <button type="submit" class="btn-add">+ Adicionar à lista</button>
+        <p class="erro" id="msg-erro" role="alert"></p>
+      </form>
+
+      <div class="card lista-card">
+        <div class="lista-header">
+          <h2>Produtos em estoque</h2>
+          <span class="contador" id="contador">0 itens</span>
+        </div>
+
+        <div id="lista-vazia" class="vazio">
+          <p>Nenhum produto cadastrado ainda.</p>
+          <p class="vazio-sub">Use o formulário ao lado para adicionar o primeiro item.</p>
+        </div>
+
+        <ul id="lista-produtos" class="lista"></ul>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Trabalho de Administração · Sistema simples de controle de estoque</p>
+  </footer>
+
+<script src="estoque.js"></script>
+</body>
+</html>
